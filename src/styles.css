@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@theme {
+  --color-verde: #14933f;
+  --color-ouro: #f5c518;
+  --color-azul: #2257e0;
+  --color-tinta: #0c1a12;
+  --color-papel: #f3f6f2;
+  --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+html { background: var(--color-papel); color: var(--color-tinta); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 3px solid var(--color-azul); outline-offset: 3px; }
+
+.blob { position: fixed; z-index: -1; border-radius: 9999px; filter: blur(90px); opacity: .5; pointer-events: none; animation: flutuar 14s ease-in-out infinite; }
+@keyframes flutuar { 50% { translate: 4vw -3vh; scale: 1.12; } }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
