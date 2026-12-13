@@ -12,12 +12,13 @@ export const MAPA_QUERY = 'Academia Ritmo Brasil, R. Cônego Antônio Pinto, 266
 export const MAPA = { lat: -23.6935, lng: -46.6615 }; // AJUSTE para o valor real
 
 export const MODALIDADES = [
-  { nome: 'Musculação', cor: 'bg-verde', txt: 'Dois andares de equipamentos para ganhar massa e força.' },
-  { nome: 'Muay Thai', cor: 'bg-ouro', txt: 'Técnica, condicionamento e a energia da luta.' },
-  { nome: 'Morganti', cor: 'bg-azul', txt: 'Arte marcial brasileira, também para as crianças (Kids).' },
-  { nome: 'Ginástica', cor: 'bg-verde', txt: 'Aulas coletivas com música boa e gente animada.' },
+  { nome: 'Musculação', tag: 'Força', bg: 'bg-papel', fg: 'text-tinta', txt: 'Dois andares de equipamentos para ganhar massa e força.' },
+  { nome: 'Muay Thai', tag: 'Luta', bg: 'bg-ouro', fg: 'text-tinta', txt: 'Técnica, condicionamento e a energia da luta.' },
+  { nome: 'Morganti', tag: 'Arte marcial', bg: 'bg-azul', fg: 'text-white', txt: 'Arte marcial brasileira, também para as crianças (Kids).' },
+  { nome: 'Ginástica', tag: 'Aula coletiva', bg: 'bg-verde-escuro', fg: 'text-papel', txt: 'Aulas coletivas com música boa e gente animada.' },
 ];
 
+// Dias válidos: Dom, Seg, Ter, Qua, Qui, Sex, Sáb
 export type Aula = { dia: string; hora: string; nome: string };
 export const AULAS: Aula[] = [
   { dia: 'Seg', hora: '07:30', nome: 'Ginástica' },
@@ -32,6 +33,10 @@ export const AULAS: Aula[] = [
 
 export const NUMEROS = [
   { valor: 2, sufixo: '', rotulo: 'andares de treino' },
+  { valor: AULAS.length, sufixo: '', rotulo: 'aulas coletivas por semana' },
   { valor: 168, sufixo: '', rotulo: 'avaliações no Google, nota 4,8' },
-  { valor: 3400, sufixo: '+', rotulo: 'seguidores no Instagram' },
 ];
+
+// Fotos reais da academia. Coloque os arquivos em public/fotos/ e liste aqui.
+// Exemplo: { src: 'fotos/gramado.jpg', alt: 'Alunos no gramado depois do treino' }
+export const FOTOS: { src: string; alt: string }[] = [];
