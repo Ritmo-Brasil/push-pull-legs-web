@@ -24,6 +24,12 @@ export class App implements AfterViewInit, OnDestroy {
   whatsapp = `https://wa.me/${D.WHATSAPP}?text=${encodeURIComponent(D.WHATSAPP_MSG)}`;
   rota = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(D.MAPA_QUERY)}`;
 
+  barras = Array.from({ length: 9 }, (_, i) => ({
+    cor: ['var(--color-verde)', 'var(--color-ouro)', 'var(--color-azul)'][i % 3],
+    atraso: `${-i * 0.37}s`,
+    dur: `${1.1 + (i % 4) * 0.25}s`,
+  }));
+
   filtros = ['Todas', ...new Set(D.AULAS.map((a) => a.nome))];
   filtro = signal('Todas');
   aulas = computed(() => D.AULAS.filter((a) => this.filtro() === 'Todas' || a.nome === this.filtro()));
@@ -37,25 +43,70 @@ export class App implements AfterViewInit, OnDestroy {
     setTimeout(() => ScrollTrigger.refresh());
   }
 
+  // Pinta o mapa com as cores da marca
+  private estilizar(map: maplibregl.Map) {
+    const solto = map as unknown as {
+      setPaintProperty(id: string, prop: string, valor: string): void;
+    };
+    const set = (id: string, prop: string, valor: string) => {
+      try { solto.setPaintProperty(id, prop, valor); } catch { /* camada sem essa propriedade */ }
+    };
+    for (const l of map.getStyle().layers) {
+      const id = l.id.toLowerCase();
+      if (l.type === 'background') set(l.id, 'background-color', '#08130c');
+      else if (l.type === 'fill' && /water/.test(id)) set(l.id, 'fill-color', '#0c2a4d');
+      else if (l.type === 'fill' && /park|wood|forest|grass|landcover|landuse/.test(id)) set(l.id, 'fill-color', '#0d2418');
+      else if (l.type === 'line' && /motorway|trunk|primary|secondary/.test(id) && !/casing/.test(id)) set(l.id, 'line-color', '#f5c518');
+      else if (l.type === 'line' && /highway|road|street|tunnel|bridge|path|minor|service/.test(id) && !/casing/.test(id)) set(l.id, 'line-color', '#2f7a52');
+      else if (l.type === 'symbol') set(l.id, 'text-color', '#d7efe0');
+    }
+  }
+
   ngAfterViewInit() {
     const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const alvo = D.MAPA;
 
-    // Mapa 3D (começa longe e visto de cima)
-    const cam = { lng: alvo.lng + 0.18, lat: alvo.lat + 0.12, zoom: 9.5, pitch: 0, bearing: 0 };
+    // Mapa: começa distante e desce até a academia
+    const cam = { lng: alvo.lng + 0.04, lat: alvo.lat + 0.025, zoom: 11.5, pitch: 0, bearing: 0 };
     maplibregl.setWorkerUrl('/maplibre-gl-worker.mjs');
     this.map = new maplibregl.Map({
       container: 'mapa-gl',
-      style: 'https://tiles.openfreemap.org/styles/liberty',
+      style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
       center: reduzir ? [alvo.lng, alvo.lat] : [cam.lng, cam.lat],
       zoom: reduzir ? 16.5 : cam.zoom,
-      pitch: reduzir ? 60 : 0,
-      bearing: reduzir ? -25 : 0,
+      pitch: reduzir ? 58 : 0,
+      bearing: reduzir ? -20 : 0,
       interactive: false,
       attributionControl: { compact: true },
     });
     this.map.on('error', (e) => console.error('Erro no mapa:', e.error));
-    this.map.on('load', () => this.map?.resize());
+    this.map.on('load', () => {
+      const map = this.map!;
+      map.resize();
+      this.estilizar(map);
+      // Prédios em 3D (usa a primeira fonte vetorial do estilo)
+      try {
+        const fontes = map.getStyle().sources;
+        const fonte = Object.keys(fontes).find((k) => (fontes[k] as { type: string }).type === 'vector');
+        if (fonte) {
+          map.addLayer({
+            id: 'predios-3d',
+            source: fonte,
+            'source-layer': 'building',
+            type: 'fill-extrusion',
+            minzoom: 14,
+            paint: {
+              'fill-extrusion-color': '#2f9d62',
+              'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 12],
+              'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
+              'fill-extrusion-opacity': 0.8,
+            },
+          });
+        }
+      } catch (err) {
+        console.error('Prédios 3D indisponíveis:', err);
+      }
+    });
 
     if (reduzir) {
       document.querySelector('.cortina')?.remove();
@@ -67,7 +118,7 @@ export class App implements AfterViewInit, OnDestroy {
     gsap.ticker.add(this.raf);
     gsap.ticker.lagSmoothing(0);
 
-    // Entrada: cortina sobe, texto e foto deslizam
+    // Entrada: cortina sobe, texto e equalizador deslizam
     gsap.timeline()
       .to('.cortina', { yPercent: -100, duration: 1, ease: 'power4.inOut', delay: 0.7 })
       .from('.hero-linha', { yPercent: 110, duration: 0.9, ease: 'power4.out', stagger: 0.12 }, '-=0.4')
@@ -79,12 +130,6 @@ export class App implements AfterViewInit, OnDestroy {
     gsap.to('.b1', { xPercent: 140, yPercent: 70, scrollTrigger: st });
     gsap.to('.b2', { xPercent: -120, yPercent: -50, scrollTrigger: st });
     gsap.to('.b3', { xPercent: 60, yPercent: -90, scrollTrigger: st });
-
-    // Parallax da foto dentro da moldura
-    gsap.fromTo('.hero-foto img', { yPercent: -6 }, {
-      yPercent: 6, ease: 'none',
-      scrollTrigger: { trigger: '#inicio', start: 'top top', end: 'bottom top', scrub: true },
-    });
 
     // Modalidades: seção fica parada e os cards deslizam na horizontal
     const trilho = document.querySelector<HTMLElement>('.trilho')!;
@@ -98,21 +143,30 @@ export class App implements AfterViewInit, OnDestroy {
       },
     });
 
-    // Mapa: a câmera voa até a academia, inclina e gira conforme o scroll
+    // Mapa: zoom automático ao aparecer na tela, depois a câmera gira devagar em volta
     gsap.set('.mapa-pino', { scale: 0, opacity: 0 });
-    gsap.set('.mapa-card', { y: 40, opacity: 0 });
     gsap.timeline({
-      scrollTrigger: { trigger: '.mapa', start: 'top top', end: '+=2600', pin: true, scrub: 1 },
+      scrollTrigger: { trigger: '#mapa-gl', start: 'top 75%', once: true },
+      onComplete: () => {
+        const orbita = gsap.to(cam, {
+          bearing: '+=360', duration: 90, ease: 'none', repeat: -1,
+          onUpdate: () => this.map?.jumpTo({ bearing: cam.bearing }),
+        });
+        // Pausa quando o mapa sai da tela, para não gastar bateria
+        ScrollTrigger.create({
+          trigger: '#mapa-gl',
+          onToggle: (self) => (self.isActive ? orbita.play() : orbita.pause()),
+        });
+      },
     })
       .to(cam, {
-        lng: alvo.lng, lat: alvo.lat, zoom: 17, pitch: 65, bearing: -35,
-        ease: 'power2.inOut', duration: 3,
+        lng: alvo.lng, lat: alvo.lat, zoom: 16.5, pitch: 58, bearing: -20,
+        ease: 'power3.inOut', duration: 3.5,
         onUpdate: () => this.map?.jumpTo({
           center: [cam.lng, cam.lat], zoom: cam.zoom, pitch: cam.pitch, bearing: cam.bearing,
         }),
-      }, 0)
-      .to('.mapa-pino', { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(2)' }, 2.6)
-      .to('.mapa-card', { y: 0, opacity: 1, duration: 0.4 }, 2.8);
+      })
+      .to('.mapa-pino', { scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(2)' }, '-=0.5');
 
     // Botões magnéticos
     document.querySelectorAll<HTMLElement>('a.bg-tinta, a.bg-ouro').forEach((b) => {
