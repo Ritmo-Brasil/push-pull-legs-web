@@ -4,7 +4,7 @@ export const WHATSAPP_MSG = 'Olá! Quero conhecer a Ritmo Brasil.';
 export const INSTAGRAM = 'https://www.instagram.com/ritmo_brasil';
 export const FACEBOOK = 'https://www.facebook.com/';
 export const ENDERECO = 'R. Cônego Antônio Pinto, 266 - Jardim Domitila, São Paulo - SP, 04468-000';
-export const HORARIO = 'Seg a Sex: 06h às 22h · Sáb: 08h às 12h';
+export const HORARIO = 'Seg a Sex: a partir das 06h (confirme o horário de fechamento e o de sábado)';
 export const MAPA_QUERY = 'Academia Ritmo Brasil, R. Cônego Antônio Pinto, 266, São Paulo';
 
 // Coordenadas: no Google Maps, clique com o botão direito no pino da academia
@@ -32,6 +32,6 @@ export const AULAS: Aula[] = [
 
 export const NUMEROS = [
   { valor: 2, sufixo: '', rotulo: 'andares de treino' },
-  { valor: 5, sufixo: '+', rotulo: 'modalidades' },
-  { valor: 500, sufixo: '+', rotulo: 'alunos' },
+  { valor: 168, sufixo: '', rotulo: 'avaliações no Google, nota 4,8' },
+  { valor: 3400, sufixo: '+', rotulo: 'seguidores no Instagram' },
 ];
