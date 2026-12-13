@@ -1,133 +1,272 @@
-<div class="cortina fixed inset-0 z-[100] grid place-items-center bg-black">
-  <img src="logo-ritmo.jpg" alt="Academia Ritmo Brasil" class="h-40 w-auto md:h-56">
-</div>
+<!-- Menu em tela cheia -->
+<nav id="menu" class="menu fixed inset-0 z-[90] flex flex-col justify-between bg-verde-escuro px-6 pb-10 pt-32 text-papel md:px-14"
+  aria-label="Principal" [attr.inert]="menuAberto() ? null : ''">
+  <ul class="menu-lista flex flex-col">
+    @for (l of links; track l.href; let i = $index) {
+      <li>
+        <a [href]="l.href" (click)="fecharMenu()"
+          class="menu-link flex items-baseline gap-4 text-[clamp(2.8rem,10vw,7.5rem)] font-semibold leading-[1.02] tracking-tight">
+          <small class="text-sm font-medium tracking-normal text-ouro">0{{ i + 1 }}</small>
+          <span class="txt">{{ l.nome }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+  <div class="menu-extra flex flex-wrap items-end justify-between gap-6 text-sm">
+    <p class="max-w-xs opacity-80">{{ endereco }}</p>
+    <p class="flex gap-6 font-semibold">
+      <a [href]="instagram" target="_blank" rel="noopener" class="sub">Instagram</a>
+      <a [href]="facebook" target="_blank" rel="noopener" class="sub">Facebook</a>
+    </p>
+  </div>
+</nav>
 
-<div class="blob b1 left-[-10vw] top-[-10vh] h-[45vw] w-[45vw] bg-verde"></div>
-<div class="blob b2 right-[-10vw] top-[20vh] h-[40vw] w-[40vw] bg-ouro"></div>
-<div class="blob b3 bottom-[-15vh] left-[20vw] h-[38vw] w-[38vw] bg-azul"></div>
-
-<header class="fixed inset-x-0 top-4 z-50 mx-auto flex w-[calc(100%-2rem)] max-w-5xl items-center justify-between rounded-full bg-white/70 px-5 py-2.5 shadow-sm backdrop-blur-md">
-  <a href="#inicio" class="flex items-center gap-2 font-bold">
-    <img src="mascot.png" alt="" class="size-8 object-contain">
-    Ritmo Brasil
-  </a>
-  <nav class="hidden gap-7 text-sm font-medium md:flex">
-    <a href="#modalidades">Modalidades</a>
-    <a href="#aulas">Aulas</a>
-    <a href="#quem-somos">Quem somos</a>
-    <a href="#mapa">Localização</a>
-  </nav>
-  <a [href]="whatsapp" target="_blank" rel="noopener" class="rounded-full bg-tinta px-5 py-2 text-sm font-semibold text-white">WhatsApp</a>
+<!-- Topo -->
+<header class="topo fixed inset-x-0 top-0 z-[95] bg-papel">
+  <div class="mx-auto flex max-w-[96rem] items-center justify-between px-5 py-4 md:px-10">
+    <a href="#inicio" (click)="fecharMenu()" class="flex items-center gap-3">
+      <img src="mascot.png" alt="" class="size-9 object-contain">
+      <span class="text-xl font-bold leading-none tracking-tight">Ritmo Brasil</span>
+      <span class="flex h-5 items-end gap-[3px]" aria-hidden="true">
+        @for (b of [1, 2, 3, 4]; track b) {
+          <i class="eq-b block h-full w-[3px] origin-bottom rounded-full bg-current"></i>
+        }
+      </span>
+    </a>
+    <div class="flex items-center gap-3">
+      <a [href]="whatsapp" target="_blank" rel="noopener"
+        class="mag hidden rounded-full bg-verde px-5 py-2.5 text-sm font-semibold text-white sm:block">
+        <span class="rola" data-txt="WhatsApp"><span>WhatsApp</span></span>
+      </a>
+      <button type="button" (click)="alternarMenu()" [attr.data-aberto]="menuAberto()"
+        [attr.aria-expanded]="menuAberto()" aria-controls="menu"
+        class="flex items-center gap-3 rounded-full border-2 border-current px-5 py-2.5 text-sm font-semibold">
+        <span>{{ menuAberto() ? 'Fechar' : 'Menu' }}</span>
+        <span class="burger" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
 </header>
 
-<main>
-  <section id="inicio" class="grid min-h-screen items-center gap-12 px-6 pb-16 pt-28 md:grid-cols-[1.1fr_.9fr] md:px-14">
-    <div>
-      <h1 class="text-[clamp(2.8rem,7vw,6.5rem)] font-extrabold leading-[1] tracking-tight">
-        <span class="block overflow-hidden pb-1"><span class="hero-linha block">Aqui o treino</span></span>
-        <span class="block overflow-hidden pb-1"><span class="hero-linha block">tem música,</span></span>
-        <span class="block overflow-hidden pb-1"><span class="hero-linha block">gente e ritmo.</span></span>
-      </h1>
-      <p class="hero-fade mt-8 max-w-md text-xl text-tinta/70">Musculação, ginástica e lutas em dois andares, na Alvarenga.</p>
-      <div class="hero-fade mt-8 flex items-center gap-6">
-        <a [href]="whatsapp" target="_blank" rel="noopener" class="rounded-full bg-tinta px-7 py-3.5 font-semibold text-white">Agendar aula experimental</a>
-        <a href="#aulas" class="font-semibold underline underline-offset-4">Ver aulas</a>
+<main class="overflow-x-clip">
+
+  <!-- HERO (tema claro) -->
+  <section id="inicio" data-bg="#f8f5ec" data-fg="#0c1a12">
+    <div class="mx-auto grid min-h-[100svh] max-w-[96rem] items-center gap-14 px-5 pb-16 pt-32 md:grid-cols-[1.5fr_1fr] md:gap-20 md:px-10">
+
+      <div>
+        <p class="hero-fade mb-8 text-sm font-semibold uppercase tracking-[.18em] opacity-60">Academia na Alvarenga, São Paulo</p>
+
+        <h1 class="display text-[clamp(2.6rem,7.2vw,7rem)]">
+          <span class="block"><span class="dividir">Aqui o treino</span></span>
+          <span class="block"><span class="dividir">tem música,</span></span>
+          <span class="block text-verde"><span class="dividir">gente e ritmo.</span></span>
+        </h1>
+
+        <div class="hero-fade mt-10 max-w-md">
+          <p class="text-lg md:text-xl">Musculação, ginástica e lutas em dois andares.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-6">
+            <a [href]="whatsapp" target="_blank" rel="noopener" class="mag rounded-full bg-verde px-8 py-4 font-semibold text-white">
+              <span class="rola" data-txt="Agendar aula experimental"><span>Agendar aula experimental</span></span>
+            </a>
+            <a href="#aulas" class="sub pb-1 font-semibold">Ver aulas</a>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="hero-foto relative flex aspect-[4/5] max-h-[70vh] w-full items-end gap-[3%] overflow-hidden rounded-[2.5rem] bg-tinta p-[6%]">
-      @for (b of barras; track $index) {
-        <span class="barra flex-1 rounded-full opacity-60" aria-hidden="true" [style.background]="b.cor" [style.animation-delay]="b.atraso" [style.animation-duration]="b.dur"></span>
-      }
-      <img src="mascot.png" alt="Mascote da Ritmo Brasil" class="mascote absolute left-1/2 top-[8%] w-[58%] -translate-x-1/2 drop-shadow-2xl">
-    </div>
-  </section>
 
-  <section id="modalidades" class="pino flex h-screen flex-col justify-center overflow-hidden">
-    <h2 class="px-6 text-4xl font-bold tracking-tight md:px-14 md:text-6xl">Qual vai ser o seu treino?</h2>
-    <div class="trilho mt-10 flex w-max gap-6 px-6 md:px-14">
-      @for (m of modalidades; track m.nome) {
-        <article class="flex h-[52vh] w-[80vw] shrink-0 flex-col justify-between rounded-[2rem] p-8 md:w-[32vw]"
-          [class]="m.cor + (m.cor === 'bg-ouro' ? ' text-tinta' : ' text-white')">
-          <h3 class="text-4xl font-bold">{{ m.nome }}</h3>
-          <p class="max-w-xs text-lg opacity-90">{{ m.txt }}</p>
-        </article>
-      }
-    </div>
-  </section>
-
-  <section id="aulas" class="mx-auto grid max-w-6xl gap-10 px-6 py-32 md:grid-cols-[1fr_1.4fr]">
-    <div class="md:sticky md:top-32 md:self-start">
-      <h2 appReveal class="text-4xl font-bold tracking-tight md:text-6xl">Aulas da semana</h2>
-      <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filtrar por modalidade">
-        @for (f of filtros; track f) {
-          <button type="button" (click)="setFiltro(f)" [attr.aria-pressed]="filtro() === f"
-            class="rounded-full px-5 py-2 text-sm font-semibold transition-colors"
-            [class]="filtro() === f ? 'bg-tinta text-white' : 'bg-white/70 hover:bg-white'">{{ f }}</button>
-        }
-      </div>
-    </div>
-    <ul class="divide-y divide-tinta/15 self-start border-y border-tinta/15">
-      @for (a of aulas(); track a.dia + a.hora + a.nome) {
-        <li class="grid grid-cols-[4rem_5rem_1fr] items-center py-5 text-lg">
-          <span class="font-bold">{{ a.dia }}</span>
-          <span class="tabular-nums text-tinta/60">{{ a.hora }}</span>
-          <span>{{ a.nome }}</span>
-        </li>
-      }
-    </ul>
-  </section>
-
-  <section id="quem-somos" class="mx-auto max-w-4xl px-6 py-32">
-    <p appReveal class="text-2xl font-medium leading-snug md:text-4xl">A Ritmo Brasil é a academia com o melhor valor da Alvarenga. Dois andares para você treinar com música boa, gente animada e profissionais que te puxam nos dias de preguiça. Depois do treino, tem o gramado para a selfie.</p>
-    <div class="mt-16 grid gap-8 sm:grid-cols-3">
-      @for (n of numeros; track n.rotulo) {
-        <div>
-          <div class="text-7xl font-extrabold" [appCounter]="n.valor" [sufixo]="n.sufixo">0</div>
-          <p class="mt-1 text-tinta/60">{{ n.rotulo }}</p>
+      @if (ficha(); as f) {
+        <div class="w-full md:justify-self-end md:w-80">
+          <p class="hero-fade text-xs font-semibold uppercase tracking-[.18em] opacity-60">{{ f.titulo }}</p>
+          <div class="ficha-linha mt-3 h-0.5 bg-tinta"></div>
+          <ul>
+            @for (i of f.itens; track i.hora + i.nome) {
+              <li class="ficha-li flex items-center gap-4 border-b border-tinta/20 px-2 py-3 transition-colors"
+                [class]="i.estado === 'proxima' ? 'bg-ouro font-semibold' : i.estado === 'passou' ? 'line-through opacity-40' : ''">
+                <span class="w-12 tabular-nums">{{ i.hora }}</span>
+                <span>{{ i.nome }}</span>
+              </li>
+            }
+          </ul>
+          @if (proxima(); as p) {
+            <p class="hero-fade mt-4 text-sm font-semibold">Próxima: {{ p.nome }}, {{ p.texto }}</p>
+          }
         </div>
       }
     </div>
   </section>
 
-  <section id="mapa" class="mapa mx-auto max-w-6xl px-6 py-24">
-    <div class="relative h-[520px] overflow-hidden rounded-[2.5rem] bg-tinta md:h-[600px]">
-      <div class="pointer-events-none absolute inset-0">
-        <div id="mapa-gl" class="h-full w-full"></div>
-      </div>
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-tinta/80 via-transparent to-tinta/40"></div>
+  <!-- MODALIDADES (tema verde escuro): seção que fica fixa e troca conforme o scroll -->
+  <section id="modalidades" data-bg="#0b4a26" data-fg="#f8f5ec" class="mod-wrap h-[420svh]">
+    <div class="mod-pin sticky top-0 h-[100svh] overflow-hidden">
+      <div class="mx-auto grid h-full w-full max-w-[96rem] content-center gap-8 px-6 pt-20 md:grid-cols-[1fr_1fr] md:gap-20 md:px-10">
 
-      <div class="mapa-pino absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-        <span class="absolute bottom-full left-1/2 mb-4 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-4 py-1.5 text-sm font-bold text-tinta shadow-lg">Ritmo Brasil · 4,8 ★</span>
-        <span class="absolute inset-0 -m-6 animate-ping rounded-full bg-ouro/40"></span>
-        <span class="absolute inset-0 -m-3 rounded-full bg-ouro/25"></span>
-        <span class="relative grid size-14 place-items-center rounded-full border-4 border-white bg-tinta shadow-2xl">
-          <img src="mascot.png" alt="" class="size-9 object-contain">
-        </span>
-      </div>
+        <div>
+          <h2 class="titulo display text-[clamp(2rem,5vw,4.5rem)]">Qual vai ser o seu treino?</h2>
+          <ul class="mt-8 md:mt-14">
+            @for (m of modalidades; track m.nome; let i = $index) {
+              <li class="border-t border-current/25 last:border-b">
+                <button type="button" (click)="irPara(i)"
+                  class="mod-item flex w-full items-baseline gap-5 py-3 text-left md:py-4">
+                  <span class="w-8 text-sm font-medium tabular-nums">0{{ i + 1 }}</span>
+                  <span class="text-3xl font-semibold tracking-tight md:text-5xl">{{ m.nome }}</span>
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
 
-      <div class="absolute inset-x-4 bottom-4 rounded-3xl border border-white/15 bg-white/10 p-6 text-white backdrop-blur-xl md:right-auto md:max-w-sm">
-        <h2 appReveal class="text-3xl font-bold tracking-tight">Venha nos visitar</h2>
-        <p class="mt-2 text-white/80">{{ endereco }}</p>
-        <p class="mt-1 text-sm text-white/60">4,8 ★ · 168 avaliações no Google</p>
-        <a [href]="rota" target="_blank" rel="noopener" class="mt-5 inline-block rounded-full bg-ouro px-6 py-3 font-semibold text-tinta">Como chegar</a>
+        <div class="mod-caixa relative min-h-[12rem] md:min-h-[26rem]">
+          @for (m of modalidades; track m.nome; let i = $index) {
+            <div class="mod-det absolute inset-0 flex flex-col justify-end md:justify-between">
+              <span class="display hidden text-[clamp(5rem,16vw,14rem)] leading-none opacity-20 md:block" aria-hidden="true">0{{ i + 1 }}</span>
+              <div>
+                <span class="inline-block rounded-full border-2 border-current px-4 py-1 text-sm font-semibold">{{ m.tag }}</span>
+                <p class="mt-5 max-w-md text-xl md:text-2xl">{{ m.txt }}</p>
+                <p class="mt-4 text-sm font-semibold opacity-70">{{ m.quando }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+      <div class="absolute inset-x-0 bottom-0 h-1 bg-current/10">
+        <div class="mod-barra h-full origin-left scale-x-0 bg-ouro"></div>
       </div>
     </div>
   </section>
 
-  <section id="contato" class="m-4 rounded-[2.5rem] bg-tinta p-8 text-white md:p-20">
-    <h2 appReveal class="max-w-3xl text-5xl font-bold tracking-tight md:text-7xl">Só mais uma série? Vem treinar com a gente.</h2>
-    <a [href]="whatsapp" target="_blank" rel="noopener" class="mt-10 inline-block rounded-full bg-ouro px-8 py-4 font-semibold text-tinta">Chamar no WhatsApp</a>
-    <dl class="mt-16 grid gap-8 text-white/80 sm:grid-cols-2">
-      <div><dt class="font-semibold text-white">Endereço</dt><dd>{{ endereco }}</dd></div>
-      <div><dt class="font-semibold text-white">Horários</dt><dd>{{ horario }}</dd></div>
-    </dl>
+  <!-- AULAS (tema claro): grade da semana -->
+  <section id="aulas" data-bg="#f8f5ec" data-fg="#0c1a12" class="py-36">
+    <div class="mx-auto max-w-[96rem] px-6 md:px-10">
+      <div class="mb-16 flex flex-wrap items-end justify-between gap-8">
+        <h2 class="titulo display text-[clamp(2.6rem,6vw,5.5rem)]">Aulas da semana</h2>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por modalidade">
+          @for (f of filtros; track f) {
+            <button type="button" (click)="setFiltro(f)" [attr.aria-pressed]="filtro() === f"
+              class="rounded-full border-2 border-tinta px-5 py-2 text-sm font-semibold transition-colors duration-300"
+              [class]="filtro() === f ? 'bg-tinta text-papel' : 'hover:bg-tinta/10'">{{ f }}</button>
+          }
+        </div>
+      </div>
+
+      <div class="grid gap-x-6 gap-y-12 md:grid-cols-[repeat(var(--n),minmax(0,1fr))]" [style.--n]="semana.length">
+        @for (d of semana; track d.sigla) {
+          <div class="dia">
+            <div class="fio h-0.5 bg-tinta"></div>
+            <div class="flex items-center justify-between py-4">
+              <h3 class="text-lg font-bold tracking-tight">{{ d.nome }}</h3>
+              @if (hoje() === d.sigla) {
+                <span class="rounded-full bg-verde px-3 py-1 text-xs font-semibold text-white">hoje</span>
+              }
+            </div>
+            <ul class="space-y-3">
+              @for (a of d.aulas; track a.hora + a.nome) {
+                <li class="bloco rounded-xl border-2 border-tinta/15 p-4 transition-all duration-300"
+                  [class]="classeBloco(a)">
+                  <p class="text-sm font-semibold tabular-nums opacity-60">{{ a.hora }}</p>
+                  <p class="mt-1 text-xl font-semibold tracking-tight">{{ a.nome }}</p>
+                  @if (ehProxima(a)) {
+                    <p class="mt-3 text-xs font-bold uppercase tracking-[.14em]">Próxima aula</p>
+                  }
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- QUEM SOMOS (tema verde escuro) -->
+  <section id="quem-somos" data-bg="#0b4a26" data-fg="#f8f5ec" class="py-40">
+    <div class="mx-auto max-w-5xl px-6 md:px-10">
+      <p class="manifesto text-3xl font-semibold leading-[1.15] tracking-tight md:text-6xl">A Ritmo Brasil é a academia com o melhor valor da Alvarenga. Dois andares para você treinar com música boa, gente animada e profissionais que te puxam nos dias de preguiça. Depois do treino, tem o gramado para a selfie.</p>
+
+      @if (fotos.length) {
+        <div class="mt-28 grid grid-cols-2 gap-4 md:grid-cols-3">
+          @for (f of fotos; track f.src; let i = $index) {
+            <figure class="foto group overflow-hidden rounded-2xl" [class]="i % 3 === 1 ? 'md:mt-16' : ''">
+              <div class="aspect-[3/4] overflow-hidden">
+                <img [src]="f.src" [alt]="f.alt" loading="lazy"
+                  class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
+              </div>
+            </figure>
+          }
+        </div>
+      }
+
+      <div class="mt-28 grid gap-12 sm:grid-cols-3">
+        @for (n of numeros; track n.rotulo) {
+          <div>
+            <div class="fio mb-6 h-0.5 bg-current opacity-30"></div>
+            <div class="text-8xl font-bold leading-[.85] tracking-tighter text-ouro md:text-[8rem]" [appCounter]="n.valor" [sufixo]="n.sufixo">0</div>
+            <p class="mt-4 opacity-70">{{ n.rotulo }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- MAPA (tema escuro): abre da janela pequena até a tela inteira -->
+  <section id="mapa" data-bg="#0c1a12" data-fg="#f8f5ec" class="py-16">
+    <div class="mapa-caixa relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-tinta">
+      <div class="pointer-events-none absolute inset-0">
+        <div id="mapa-gl" class="h-full w-full"></div>
+      </div>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-tinta/70 via-transparent to-transparent"></div>
+
+      <div class="mapa-pino absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+        <span class="absolute bottom-full left-1/2 mb-4 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-tinta shadow-lg">Ritmo Brasil · nota 4,8</span>
+        <span class="absolute inset-0 -m-6 animate-ping rounded-full bg-ouro/40"></span>
+        <span class="relative grid size-14 place-items-center rounded-full border-4 border-white bg-verde-escuro shadow-2xl">
+          <img src="mascot.png" alt="" class="size-9 object-contain">
+        </span>
+      </div>
+
+      <div class="absolute inset-x-4 bottom-4 rounded-3xl bg-papel p-7 text-tinta shadow-2xl md:bottom-10 md:left-10 md:right-auto md:max-w-sm">
+        <h2 class="display text-4xl">Venha nos visitar</h2>
+        <p class="mt-3 opacity-80">{{ endereco }}</p>
+        <p class="mt-1 text-sm font-semibold text-verde">Nota 4,8 · 168 avaliações no Google</p>
+        <a [href]="rota" target="_blank" rel="noopener" class="mag mt-6 inline-block rounded-full bg-verde px-7 py-3.5 font-semibold text-white">
+          <span class="rola" data-txt="Como chegar"><span>Como chegar</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO (tema claro) -->
+  <section id="contato" data-bg="#f8f5ec" data-fg="#0c1a12" class="py-36">
+    <div class="mx-auto grid max-w-[96rem] gap-16 px-6 md:grid-cols-[1.4fr_1fr] md:gap-24 md:px-10">
+      <h2 class="titulo display text-[clamp(2.6rem,7vw,6.5rem)]">Só mais uma série? Vem treinar com a gente.</h2>
+
+      <div class="self-end">
+        <a [href]="whatsapp" target="_blank" rel="noopener"
+          class="mag block rounded-full bg-verde px-8 py-5 text-center text-lg font-semibold text-white">
+          <span class="rola" data-txt="Chamar no WhatsApp"><span>Chamar no WhatsApp</span></span>
+        </a>
+        <dl class="mt-14 space-y-8">
+          <div>
+            <div class="fio mb-4 h-0.5 bg-current opacity-40"></div>
+            <dt class="text-sm font-semibold uppercase tracking-[.18em] opacity-60">Endereço</dt>
+            <dd class="mt-2 text-lg font-semibold">{{ endereco }}</dd>
+          </div>
+          <div>
+            <div class="fio mb-4 h-0.5 bg-current opacity-40"></div>
+            <dt class="text-sm font-semibold uppercase tracking-[.18em] opacity-60">Horários</dt>
+            <dd class="mt-2 text-lg font-semibold">{{ horario }}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
   </section>
 </main>
 
-<footer class="flex flex-wrap justify-between gap-4 px-6 py-8 text-sm text-tinta/60 md:px-14">
-  <p>© 2026 Ritmo Brasil</p>
-  <p class="flex gap-5">
-    <a [href]="instagram" target="_blank" rel="noopener">Instagram</a>
-    <a [href]="facebook" target="_blank" rel="noopener">Facebook</a>
-  </p>
+<footer data-bg="#0c1a12" data-fg="#f8f5ec" class="overflow-hidden pt-20">
+  <div class="mx-auto flex max-w-[96rem] flex-wrap items-center justify-between gap-4 px-6 text-sm md:px-10">
+    <p class="opacity-70">© 2026 Ritmo Brasil</p>
+    <p class="flex gap-6 font-semibold">
+      <a [href]="instagram" target="_blank" rel="noopener" class="sub">Instagram</a>
+      <a [href]="facebook" target="_blank" rel="noopener" class="sub">Facebook</a>
+    </p>
+  </div>
+  <p class="palavrao display mt-14 select-none whitespace-nowrap text-center text-[14vw] leading-[.9] text-verde">Ritmo Brasil</p>
 </footer>
