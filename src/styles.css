@@ -19,9 +19,15 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 .blob { position: fixed; z-index: -1; border-radius: 9999px; filter: blur(90px); opacity: .5; pointer-events: none; animation: flutuar 14s ease-in-out infinite; }
 @keyframes flutuar { 50% { translate: 4vw -3vh; scale: 1.12; } }
 
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-
 body::after {
   content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .07;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+
+.barra { height: 20%; animation: batida 1.4s ease-in-out infinite alternate; }
+@keyframes batida { from { height: 15%; } to { height: 92%; } }
+
+.mascote { animation: flutua 3s ease-in-out infinite alternate; }
+@keyframes flutua { to { transform: translate(-50%, -4%) rotate(3deg); } }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
