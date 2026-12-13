@@ -1,5 +1,5 @@
-<div class="cortina fixed inset-0 z-[100] grid place-items-center bg-tinta text-white">
-  <span class="text-3xl font-bold">Ritmo Brasil</span>
+<div class="cortina fixed inset-0 z-[100] grid place-items-center bg-black">
+  <img src="logo-ritmo.jpg" alt="Academia Ritmo Brasil" class="h-40 w-auto md:h-56">
 </div>
 
 <div class="blob b1 left-[-10vw] top-[-10vh] h-[45vw] w-[45vw] bg-verde"></div>
@@ -7,7 +7,10 @@
 <div class="blob b3 bottom-[-15vh] left-[20vw] h-[38vw] w-[38vw] bg-azul"></div>
 
 <header class="fixed inset-x-0 top-4 z-50 mx-auto flex w-[calc(100%-2rem)] max-w-5xl items-center justify-between rounded-full bg-white/70 px-5 py-2.5 shadow-sm backdrop-blur-md">
-  <a href="#inicio" class="font-bold">Ritmo Brasil</a>
+  <a href="#inicio" class="flex items-center gap-2 font-bold">
+    <img src="mascot.png" alt="" class="size-8 object-contain">
+    Ritmo Brasil
+  </a>
   <nav class="hidden gap-7 text-sm font-medium md:flex">
     <a href="#modalidades">Modalidades</a>
     <a href="#aulas">Aulas</a>
@@ -31,9 +34,11 @@
         <a href="#aulas" class="font-semibold underline underline-offset-4">Ver aulas</a>
       </div>
     </div>
-    <!-- Foto da turma em public/turma.jpg -->
-    <div class="hero-foto aspect-[4/5] max-h-[70vh] w-full overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-verde via-ouro to-azul">
-      <img src="turma.jpg" alt="Alunos da Ritmo Brasil" class="h-full w-full scale-110 object-cover" onerror="this.style.display='none'">
+    <div class="hero-foto relative flex aspect-[4/5] max-h-[70vh] w-full items-end gap-[3%] overflow-hidden rounded-[2.5rem] bg-tinta p-[6%]">
+      @for (b of barras; track $index) {
+        <span class="barra flex-1 rounded-full opacity-60" aria-hidden="true" [style.background]="b.cor" [style.animation-delay]="b.atraso" [style.animation-duration]="b.dur"></span>
+      }
+      <img src="mascot.png" alt="Mascote da Ritmo Brasil" class="mascote absolute left-1/2 top-[8%] w-[58%] -translate-x-1/2 drop-shadow-2xl">
     </div>
   </section>
 
@@ -84,19 +89,27 @@
     </div>
   </section>
 
-  <section id="mapa" class="mapa relative h-screen overflow-hidden">
-    <div class="absolute inset-4 overflow-hidden rounded-[2.5rem] bg-white md:inset-8">
+  <section id="mapa" class="mapa mx-auto max-w-6xl px-6 py-24">
+    <div class="relative h-[520px] overflow-hidden rounded-[2.5rem] bg-tinta md:h-[600px]">
       <div class="pointer-events-none absolute inset-0">
-  <div id="mapa-gl" class="h-full w-full"></div>
-</div>
-      <div class="mapa-pino absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-        <span class="absolute inset-0 animate-ping rounded-full bg-verde/60"></span>
-        <span class="relative block size-6 rounded-full border-4 border-white bg-verde shadow-lg"></span>
+        <div id="mapa-gl" class="h-full w-full"></div>
       </div>
-      <div class="mapa-card absolute bottom-6 left-6 max-w-xs rounded-3xl bg-tinta/90 p-6 text-white backdrop-blur-md">
-        <p class="text-2xl font-bold">Ritmo Brasil</p>
-        <p class="mt-2 text-white/75">{{ endereco }}</p>
-        <a [href]="rota" target="_blank" rel="noopener" class="mt-4 inline-block rounded-full bg-ouro px-6 py-3 font-semibold text-tinta">Como chegar</a>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-tinta/80 via-transparent to-tinta/40"></div>
+
+      <div class="mapa-pino absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+        <span class="absolute bottom-full left-1/2 mb-4 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-4 py-1.5 text-sm font-bold text-tinta shadow-lg">Ritmo Brasil · 4,8 ★</span>
+        <span class="absolute inset-0 -m-6 animate-ping rounded-full bg-ouro/40"></span>
+        <span class="absolute inset-0 -m-3 rounded-full bg-ouro/25"></span>
+        <span class="relative grid size-14 place-items-center rounded-full border-4 border-white bg-tinta shadow-2xl">
+          <img src="mascot.png" alt="" class="size-9 object-contain">
+        </span>
+      </div>
+
+      <div class="absolute inset-x-4 bottom-4 rounded-3xl border border-white/15 bg-white/10 p-6 text-white backdrop-blur-xl md:right-auto md:max-w-sm">
+        <h2 appReveal class="text-3xl font-bold tracking-tight">Venha nos visitar</h2>
+        <p class="mt-2 text-white/80">{{ endereco }}</p>
+        <p class="mt-1 text-sm text-white/60">4,8 ★ · 168 avaliações no Google</p>
+        <a [href]="rota" target="_blank" rel="noopener" class="mt-5 inline-block rounded-full bg-ouro px-6 py-3 font-semibold text-tinta">Como chegar</a>
       </div>
     </div>
   </section>
