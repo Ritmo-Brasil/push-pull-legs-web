@@ -38,12 +38,26 @@ html.lenis, html.lenis body { height: auto; }
 .sub { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .4s; }
 .sub:hover { background-size: 100% 2px; }
 
-/* ---------- Botões sem animação ---------- */
-.mag { transform: none !important; translate: none !important; }
+/* ---------- Animação dos botões ---------- */
+.mag { transform: none !important; }
+:is(a, button).rounded-full { transition: translate .2s ease, scale .15s ease, filter .2s ease, border-color .2s ease; }
+:is(a, button).rounded-full:is(:hover, :focus-visible) { translate: 0 -2px !important; filter: brightness(1.1); }
+:is(a, button).rounded-full.border:hover { border-color: #f3f3ef; }
+:is(a, button).rounded-full:active { translate: 0 0 !important; scale: .98 !important; }
 
 /* ---------- Seções ---------- */
 #inicio { background: radial-gradient(50rem 35rem at 90% 20%, rgb(255 210 31 / .1), transparent 70%); }
 #modalidades, #quem-somos { background: #17191d; }
+
+/* ---------- Quem somos ---------- */
+#quem-somos > div:first-child { grid-template-columns: 1fr; text-align: center; }
+#quem-somos p { margin-inline: auto; }
+#quem-somos dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; border: 0; }
+#quem-somos dl > div {
+  flex-direction: column-reverse; align-items: center; justify-content: flex-end; gap: .5rem;
+  padding: 2rem 1.5rem; border: 1px solid rgb(255 255 255 / .08); border-radius: 10px; background: #101113;
+}
+#quem-somos dd { font-family: "Barlow Condensed", sans-serif; font-size: 4.5rem; font-weight: 800; line-height: 1; color: var(--color-ouro); }
 
 /* ---------- Horários do topo ---------- */
 div:has(> .ficha-linha) { border-left: 3px solid var(--color-ouro); padding-left: 1.5rem; }

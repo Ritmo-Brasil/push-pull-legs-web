@@ -37,6 +37,9 @@ export const NUMEROS = [
   { valor: 168, sufixo: '', rotulo: 'avaliações no Google, nota 4,8' },
 ];
 
-// Fotos reais da academia. Coloque os arquivos em public/fotos/ e liste aqui.
-// Exemplo: { src: 'fotos/gramado.jpg', alt: 'Alunos no gramado depois do treino' }
-export const FOTOS: { src: string; alt: string }[] = [];
+// Fotos em public/fotos/
+export const FOTOS: { src: string; alt: string }[] = [
+  { src: 'fotos/salao.jpg', alt: 'Aluna treinando na sala de musculação' },
+  { src: 'fotos/luta.jpg', alt: 'Treino de Muay Thai com aparadores' },
+  { src: 'fotos/halteres.jpg', alt: 'Aluno treinando com halteres' },
+];
