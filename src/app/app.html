@@ -101,29 +101,32 @@
     </div>
   </section>
 
-  <!-- Quem somos -->
+  <!-- Quem somos: mosaico de fotos -->
   <section id="quem-somos" class="px-5 py-24">
-    <div class="mx-auto grid max-w-5xl gap-12 md:grid-cols-2 md:items-end">
-      <div>
-        <h2 class="text-3xl font-semibold md:text-4xl">Um lugar para treinar à vontade</h2>
-        <p class="mt-4 max-w-md text-lg opacity-70">Dois andares, música boa e profissionais que acompanham o seu treino.</p>
-      </div>
-      <dl class="divide-y divide-tinta/10 border-y border-tinta/10">
-        @for (n of numeros; track n.rotulo) {
-          <div class="flex items-baseline justify-between gap-6 py-4">
-            <dt class="opacity-70">{{ n.rotulo }}</dt>
-            <dd class="text-3xl font-semibold tabular-nums" [appCounter]="n.valor" [sufixo]="n.sufixo">0</dd>
-          </div>
-        }
-      </dl>
+    <header class="mx-auto mb-10 flex max-w-6xl flex-wrap items-end justify-between gap-6">
+      <h2 class="titulo display text-[clamp(3rem,7vw,6rem)]">Aqui ninguém<br><span class="text-ouro">treina sozinho</span></h2>
+      <p class="max-w-sm text-lg opacity-70">Música boa, ambiente acolhedor e professores que acompanham a sua evolução.</p>
+    </header>
+
+    <div class="mx-auto grid max-w-6xl auto-rows-[18rem] gap-3 md:grid-cols-3">
+      @for (f of fotos; track f.src; let i = $index) {
+        <figure class="foto group relative overflow-hidden rounded-2xl" [class]="i === 0 ? 'md:col-span-2 md:row-span-2' : ''">
+          <img [src]="f.src" [alt]="f.alt" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
+          <figcaption class="display absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent px-5 pb-4 pt-16 text-3xl text-white">
+            {{ ['Musculação', 'Muay Thai', 'Acompanhamento'][i] }}
+          </figcaption>
+        </figure>
+      }
     </div>
-    @if (fotos.length) {
-      <div class="mx-auto mt-16 grid max-w-5xl grid-cols-2 gap-4 md:grid-cols-3">
-        @for (f of fotos; track f.src) {
-          <img [src]="f.src" [alt]="f.alt" loading="lazy" class="foto aspect-[3/4] w-full rounded-2xl object-cover">
-        }
-      </div>
-    }
+
+    <div class="mx-auto mt-3 grid max-w-6xl gap-6 rounded-2xl bg-ouro p-8 sm:grid-cols-3">
+      @for (n of numeros; track n.rotulo) {
+        <div class="flex items-center justify-center gap-4">
+          <span class="display text-6xl" [appCounter]="n.valor" [sufixo]="n.sufixo">0</span>
+          <span class="max-w-32 font-bold leading-tight">{{ n.rotulo }}</span>
+        </div>
+      }
+    </div>
   </section>
 
   <!-- Localização -->
