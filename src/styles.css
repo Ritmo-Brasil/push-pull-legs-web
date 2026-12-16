@@ -2,7 +2,7 @@
 @import "tailwindcss";
 @import "maplibre-gl/dist/maplibre-gl.css";
 
-/* "tinta" passa a ser o texto claro e "papel" o fundo escuro */
+/* "tinta" é o texto claro e "papel" o fundo escuro */
 @theme {
   --color-verde: #ffd21f;
   --color-verde-escuro: #191b1f;
@@ -21,7 +21,7 @@ html.lenis, html.lenis body { height: auto; }
 :focus-visible { outline: 3px solid var(--color-azul); outline-offset: 3px; }
 
 /* ---------- Tipografia ---------- */
-.display, .menu-link, .mod-item span:last-child, .bloco p:nth-child(2) {
+.display, .menu-link, .bloco p:nth-child(2) {
   font-family: "Barlow Condensed", sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: 0;
 }
 .display { line-height: .9; }
@@ -29,18 +29,17 @@ html.lenis, html.lenis body { height: auto; }
 .ch { display: inline-block; }
 .palavra { display: inline-block; opacity: .2; }
 
-/* ---------- Topo ---------- */
+/* ---------- Cabeçalho ---------- */
 .topo { background: rgb(16 17 19 / .8) !important; backdrop-filter: blur(16px); border-bottom: 1px solid rgb(255 255 255 / .08); }
 
-/* ---------- Botões e cantos retos ---------- */
+/* ---------- Cantos e cores ---------- */
 .rounded-full, .rounded-3xl, .rounded-2xl, .rounded-xl { border-radius: 6px; }
 .bg-verde, .bg-ouro { color: #101113 !important; }
-.rola { position: relative; display: block; overflow: hidden; line-height: 1.25; }
-.rola > span { display: block; transition: transform .4s; }
-.rola::after { content: attr(data-txt); position: absolute; left: 0; top: 100%; white-space: nowrap; transition: transform .4s; }
-:is(a, button):hover .rola > span, :is(a, button):hover .rola::after { transform: translateY(-100%); }
 .sub { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .4s; }
 .sub:hover { background-size: 100% 2px; }
+
+/* ---------- Botões sem animação ---------- */
+.mag { transform: none !important; translate: none !important; }
 
 /* ---------- Seções ---------- */
 #inicio { background: radial-gradient(50rem 35rem at 90% 20%, rgb(255 210 31 / .1), transparent 70%); }
@@ -59,7 +58,6 @@ div:has(> .ficha-linha) { border-left: 3px solid var(--color-ouro); padding-left
 /* ---------- Mapa ---------- */
 .mapa-caixa { background: #101113; }
 .mapa-caixa > .bg-gradient-to-t { display: none; }
-.mapa-pino .bg-white { color: #101113; }
 #mapa-gl canvas { filter: grayscale(.85); }
 
 /* ---------- Menu do celular ---------- */
@@ -71,9 +69,4 @@ div:has(> .ficha-linha) { border-left: 3px solid var(--color-ouro); padding-left
 [data-aberto="true"] .burger i:first-child { transform: translateY(4px) rotate(45deg); }
 [data-aberto="true"] .burger i:last-child { transform: translateY(-4px) rotate(-45deg); }
 
-/* ---------- Movimento reduzido ---------- */
-.estatico { height: auto !important; }
-.estatico .mod-pin { position: static !important; height: auto !important; padding-block: 6rem; }
-.estatico .mod-caixa { min-height: 0 !important; margin-top: 2rem; }
-.estatico .mod-det { position: static !important; opacity: 1 !important; transform: none !important; margin-bottom: 2.5rem; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
