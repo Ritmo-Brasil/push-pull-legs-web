@@ -101,19 +101,32 @@
     </div>
   </section>
 
-  <!-- Quem somos: mosaico de fotos -->
+  <!-- Quem somos: galeria com direção (1 destaque + 2 apoios) -->
   <section id="quem-somos" class="px-5 py-24">
     <header class="mx-auto mb-10 flex max-w-6xl flex-wrap items-end justify-between gap-6">
       <h2 class="titulo display text-[clamp(3rem,7vw,6rem)]">Aqui ninguém<br><span class="text-ouro">treina sozinho</span></h2>
       <p class="max-w-sm text-lg opacity-70">Música boa, ambiente acolhedor e professores que acompanham a sua evolução.</p>
     </header>
 
-    <div class="mx-auto grid max-w-6xl auto-rows-[18rem] gap-3 md:grid-cols-3">
+    <!-- Desktop: destaque à esquerda (2 linhas) + 2 fotos empilhadas à direita.
+         Celular: tudo em coluna, mesma altura de card. -->
+    <div class="mx-auto grid max-w-6xl auto-rows-[17rem] gap-3 md:grid-cols-3 md:auto-rows-[15rem]">
       @for (f of fotos; track f.src; let i = $index) {
-        <figure class="foto group relative overflow-hidden rounded-2xl" [class]="i === 0 ? 'md:col-span-2 md:row-span-2' : ''">
-          <img [src]="f.src" [alt]="f.alt" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
-          <figcaption class="display absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent px-5 pb-4 pt-16 text-3xl text-white">
-            {{ ['Musculação', 'Muay Thai', 'Acompanhamento'][i] }}
+        <figure class="foto group relative isolate overflow-hidden rounded-2xl bg-tinta/10"
+          [class]="i === 0 ? 'md:col-span-2 md:row-span-2 row-span-1 min-h-[22rem] md:min-h-0' : ''">
+
+          <img [src]="f.src" [alt]="f.alt" loading="lazy"
+            class="absolute inset-0 -z-10 h-full w-full object-cover saturate-[.92] contrast-105 transition duration-700 group-hover:scale-105"
+            [class]="f.pos">
+
+          <!-- Overlay igual em todas: unifica as cores diferentes das fotos -->
+          <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
+          <div class="absolute inset-0 -z-10 bg-ouro/10 mix-blend-overlay"></div>
+
+          <figcaption class="flex h-full flex-col justify-end p-5 text-white md:p-6">
+            <span class="mb-1 text-sm font-bold tabular-nums text-ouro">0{{ i + 1 }}</span>
+            <h3 class="display" [class]="i === 0 ? 'text-5xl md:text-6xl' : 'text-3xl md:text-4xl'">{{ f.titulo }}</h3>
+            <p class="mt-1 max-w-sm text-sm opacity-85" [class]="i === 0 ? 'md:text-base' : ''">{{ f.desc }}</p>
           </figcaption>
         </figure>
       }

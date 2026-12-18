@@ -38,8 +38,29 @@ export const NUMEROS = [
 ];
 
 // Fotos em public/fotos/
-export const FOTOS: { src: string; alt: string }[] = [
-  { src: 'fotos/salao.jpg', alt: 'Aluna treinando na sala de musculação' },
-  { src: 'fotos/luta.jpg', alt: 'Treino de Muay Thai com aparadores' },
-  { src: 'fotos/halteres.jpg', alt: 'Aluno treinando com halteres' },
+// A 1ª é o DESTAQUE: use uma foto ampla do espaço (não um close).
+// "pos" controla o enquadramento (ajuste o % vertical até o rosto/ação ficar bem).
+export type Foto = { src: string; alt: string; titulo: string; desc: string; pos: string };
+export const FOTOS: Foto[] = [
+  {
+    src: 'fotos/salao.jpg',
+    alt: 'Aluna treinando na sala de musculação',
+    titulo: 'Musculação',
+    desc: 'Dois andares de equipamentos, com espaço para todo mundo treinar.',
+    pos: 'object-[center_40%]',
+  },
+  {
+    src: 'fotos/luta.jpg',
+    alt: 'Treino de Muay Thai com aparadores',
+    titulo: 'Muay Thai',
+    desc: 'Técnica, condicionamento e disciplina.',
+    pos: 'object-[center_30%]',
+  },
+  {
+    src: 'fotos/halteres.jpg',
+    alt: 'Aluno treinando com halteres',
+    titulo: 'Acompanhamento',
+    desc: 'Professores perto de você em cada série.',
+    pos: 'object-[center_25%]',
+  },
 ];
