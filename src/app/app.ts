@@ -274,11 +274,11 @@ export class App implements AfterViewInit, OnDestroy {
     for (const l of map.getStyle().layers) {
       const id = l.id.toLowerCase();
       if (l.type === 'background') set(l.id, 'background-color', '#0a0a0a');
-      else if (l.type === 'fill' && /water/.test(id)) set(l.id, 'fill-color', '#121316');
-      else if (l.type === 'fill' && /park|wood|forest|grass|landcover|landuse/.test(id)) set(l.id, 'fill-color', '#0e0e0e');
-      else if (l.type === 'line' && /motorway|trunk|primary|secondary/.test(id) && !/casing/.test(id)) set(l.id, 'line-color', '#c9a24b');
-      else if (l.type === 'line' && /highway|road|street|tunnel|bridge|path|minor|service/.test(id) && !/casing/.test(id)) set(l.id, 'line-color', '#3a3326');
-      else if (l.type === 'symbol') set(l.id, 'text-color', '#cfc6b0');
+      else if (l.type === 'fill' && /water/.test(id)) set(l.id, 'fill-color', '#0f1318');
+      else if (l.type === 'fill' && /park|wood|forest|grass|landcover|landuse/.test(id)) set(l.id, 'fill-color', '#0f110f');
+      else if (l.type === 'line' && /motorway|trunk|primary|secondary/.test(id) && !/casing/.test(id)) set(l.id, 'line-color', '#ffd21f');
+      else if (l.type === 'line' && /highway|road|street|tunnel|bridge|path|minor|service/.test(id) && !/casing/.test(id)) set(l.id, 'line-color', '#3a3a3a');
+      else if (l.type === 'symbol') set(l.id, 'text-color', '#d0d0d0');
     }
   }
 

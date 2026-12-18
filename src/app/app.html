@@ -2,7 +2,7 @@
 <div class="loader fixed inset-0 z-[300] grid place-items-center" aria-hidden="true">
   <div class="flex flex-col items-center gap-5">
     <img src="mascot.png" alt="" class="loader-logo size-20 object-contain">
-    <p class="loader-nome display text-5xl">Ritmo <span class="text-ouro italic">Brasil</span></p>
+    <p class="loader-nome display text-6xl">Ritmo <span class="text-ouro">Brasil</span></p>
     <div class="loader-trilho"><span class="loader-barra"></span></div>
   </div>
 </div>
@@ -28,7 +28,7 @@
     <nav class="hidden gap-9 lg:flex" aria-label="Seções">
       @for (l of links; track l.href) { <a [href]="l.href" class="sub pb-1">{{ l.nome }}</a> }
     </nav>
-    <a [href]="whatsapp" target="_blank" rel="noopener" class="hidden rounded-full bg-verde px-6 py-3 lg:block">Agendar visita</a>
+    <a [href]="whatsapp" target="_blank" rel="noopener" class="hidden rounded-full bg-verde px-6 py-3 lg:block">Agendar aula</a>
     <button type="button" (click)="alternarMenu()" [attr.data-aberto]="menuAberto()" [attr.aria-expanded]="menuAberto()" aria-controls="menu" aria-label="Menu" class="p-3 lg:hidden">
       <span class="burger" aria-hidden="true"><i></i><i></i></span>
     </button>
@@ -37,18 +37,25 @@
 
 <main class="overflow-x-clip">
 
-  <!-- Hero -->
-  <section id="inicio" class="flex min-h-[100svh] items-center px-5 pb-16 pt-28">
+  <!-- Hero com foto de luta em tela cheia -->
+  <section id="inicio" class="flex min-h-[100svh] items-end px-5 pb-24 pt-28">
+    <div class="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+      <div class="foto-par absolute inset-0">
+        <img src="fotos/luta.jpg" alt="" class="h-full w-full object-cover object-[center_30%] grayscale contrast-125 brightness-75">
+      </div>
+      <div class="hero-veu absolute inset-0"></div>
+    </div>
+
     <div class="mx-auto w-full max-w-7xl">
-      <p class="hero-fade eyebrow mb-8">Academia na Alvarenga · São Paulo</p>
-      <h1 class="display text-[clamp(4rem,min(12vw,22svh),12rem)]">
+      <p class="hero-fade eyebrow mb-6">Academia na Alvarenga · São Paulo</p>
+      <h1 class="display text-[clamp(4.5rem,min(15vw,26svh),14rem)]">
         <span class="block"><span class="dividir">Treino com</span></span>
-        <span class="block italic text-ouro"><span class="dividir">ritmo</span></span>
+        <span class="block text-ouro"><span class="dividir">ritmo</span></span>
       </h1>
 
-      <div class="mt-12 grid gap-10 md:grid-cols-[1fr_auto] md:items-end">
+      <div class="mt-10 grid gap-10 md:grid-cols-[1fr_auto] md:items-end">
         <div>
-          <p class="hero-fade max-w-md text-lg leading-relaxed opacity-75">Musculação, ginástica e lutas em dois andares.</p>
+          <p class="hero-fade max-w-md text-xl font-medium opacity-85">Musculação, ginástica e lutas em dois andares.</p>
           <div class="hero-fade mt-8 flex flex-wrap gap-4">
             <a [href]="whatsapp" target="_blank" rel="noopener" class="mag rounded-full bg-verde px-9 py-4">Agendar aula experimental</a>
             <a href="#modalidades" class="rounded-full border px-9 py-4">Conhecer os treinos</a>
@@ -72,43 +79,42 @@
     </div>
   </section>
 
-  <!-- Faixa de modalidades -->
+  <!-- Faixa de modalidades (corre e acelera com o scroll) -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-faixa">
       @for (r of [0, 1, 2, 3]; track r) {
         @for (m of modalidades; track m.nome) {
-          <span>{{ m.nome }}</span><i>✦</i>
+          <span>{{ m.nome }}</span><i>/</i>
         }
       }
     </div>
   </div>
 
   <!-- Manifesto -->
-  <section class="px-5 py-32">
-    <div class="mx-auto max-w-5xl">
-      <p class="eyebrow mb-10">Nossa filosofia</p>
-      <p class="manifesto display text-[clamp(2rem,5vw,4.25rem)]">Aqui, treinar é um hábito que se cultiva com música boa, acompanhamento de perto e um ambiente que faz você querer voltar.</p>
+  <section class="px-5 py-28">
+    <div class="mx-auto max-w-6xl">
+      <p class="eyebrow mb-8">Nossa pegada</p>
+      <p class="manifesto display text-[clamp(2.5rem,7vw,6.5rem)]">Ferro pesado, música alta e gente que te empurra para mais uma série.</p>
     </div>
   </section>
 
-  <!-- Modalidades: índice editorial -->
+  <!-- Modalidades -->
   <section id="modalidades" class="px-5 py-28">
     <div class="mx-auto max-w-7xl">
       <p class="eyebrow mb-6">Modalidades</p>
-      <h2 class="titulo display mb-16 text-[clamp(3rem,8vw,7rem)]">Escolha seu treino</h2>
-      <div>
+      <h2 class="titulo display mb-14 text-[clamp(3.5rem,9vw,8rem)]">Escolha seu treino</h2>
+      <div class="grid gap-4 md:grid-cols-2">
         @for (m of modalidades; track m.nome; let i = $index) {
-          <article class="grid gap-4 py-9 md:grid-cols-[5rem_1.2fr_1fr_3rem] md:items-center">
-            <span class="display text-3xl text-ouro">0{{ i + 1 }}</span>
-            <div>
-              <h3 class="display text-5xl md:text-7xl">{{ m.nome }}</h3>
-              <p class="eyebrow sem-linha mt-3 !text-tinta/50">{{ m.tag }}</p>
+          <article class="flex min-h-80 flex-col justify-between p-8 md:p-10">
+            <div class="flex items-start justify-between">
+              <p class="eyebrow">{{ m.tag }}</p>
+              <span class="num display text-7xl">0{{ i + 1 }}</span>
             </div>
             <div>
-              <p class="text-lg opacity-80">{{ m.txt }}</p>
-              <p class="mt-3 text-sm font-semibold text-ouro">{{ m.quando }}</p>
+              <h3 class="display text-6xl md:text-8xl">{{ m.nome }}</h3>
+              <p class="mt-4 max-w-md text-lg opacity-80">{{ m.txt }}</p>
+              <p class="mt-4 text-sm font-bold uppercase tracking-wider">{{ m.quando }}</p>
             </div>
-            <span class="seta hidden text-3xl md:block">→</span>
           </article>
         }
       </div>
@@ -119,8 +125,8 @@
   <section id="aulas" class="px-5 py-28">
     <div class="mx-auto max-w-5xl">
       <p class="eyebrow mb-6">Agenda</p>
-      <h2 class="titulo display text-[clamp(3rem,8vw,7rem)]">Aulas da semana</h2>
-      <div class="my-10 flex flex-wrap gap-2" role="group" aria-label="Filtrar por modalidade">
+      <h2 class="titulo display text-[clamp(3.5rem,9vw,8rem)]">Aulas da semana</h2>
+      <div class="my-10 flex flex-wrap gap-3" role="group" aria-label="Filtrar por modalidade">
         @for (f of filtros; track f) {
           <button type="button" (click)="setFiltro(f)" [attr.aria-pressed]="filtro() === f" class="rounded-full border px-6 py-3"
             [class]="filtro() === f ? 'bg-ouro' : ''">{{ f }}</button>
@@ -128,11 +134,11 @@
       </div>
       @for (d of semana; track d.sigla) {
         <div class="dia grid gap-4 border-t border-tinta/15 py-7 md:grid-cols-[12rem_1fr]">
-          <h3 class="display text-4xl" [class]="hoje() === d.sigla ? 'text-ouro italic' : ''">{{ d.nome }}</h3>
+          <h3 class="display text-5xl" [class]="hoje() === d.sigla ? 'text-ouro' : ''">{{ d.nome }}</h3>
           <ul class="grid gap-3 sm:grid-cols-3">
             @for (a of d.aulas; track a.hora + a.nome) {
               <li class="bloco rounded-xl p-4 transition" [class]="classeBloco(a)">
-                <p class="text-sm font-semibold tabular-nums">{{ a.hora }}</p>
+                <p class="text-sm font-bold tabular-nums">{{ a.hora }}</p>
                 <p>{{ a.nome }}</p>
               </li>
             }
@@ -147,12 +153,12 @@
     <header class="mx-auto mb-14 flex max-w-6xl flex-wrap items-end justify-between gap-8">
       <div>
         <p class="eyebrow mb-6">Quem somos</p>
-        <h2 class="display text-[clamp(3rem,7vw,6rem)]">
+        <h2 class="display text-[clamp(3.5rem,8vw,7rem)]">
           <span class="titulo block">Aqui ninguém</span>
-          <span class="titulo block italic text-ouro">treina sozinho</span>
+          <span class="titulo block text-ouro">treina sozinho</span>
         </h2>
       </div>
-      <p class="max-w-sm text-lg opacity-70">Música boa, ambiente acolhedor e professores que acompanham a sua evolução.</p>
+      <p class="max-w-sm text-lg opacity-75">Música boa, ambiente acolhedor e professores que acompanham a sua evolução.</p>
     </header>
 
     <div class="mx-auto grid max-w-6xl auto-rows-[17rem] gap-3 md:grid-cols-3 md:auto-rows-[15rem]">
@@ -162,27 +168,26 @@
 
           <div class="foto-par absolute inset-0 -z-10">
             <img [src]="f.src" [alt]="f.alt" loading="lazy"
-              class="h-full w-full object-cover saturate-75 contrast-110 transition-[scale] duration-700 group-hover:scale-105"
+              class="h-full w-full object-cover grayscale contrast-125 transition-[scale,filter] duration-700 group-hover:scale-105 group-hover:grayscale-0"
               [class]="f.pos">
           </div>
 
-          <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
-          <div class="absolute inset-0 -z-10 bg-ouro/10 mix-blend-overlay"></div>
+          <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/10 to-transparent"></div>
 
           <figcaption class="flex h-full flex-col justify-end p-6 text-white">
-            <span class="eyebrow sem-linha mb-2">0{{ i + 1 }}</span>
-            <h3 class="display" [class]="i === 0 ? 'text-5xl md:text-7xl' : 'text-4xl md:text-5xl'">{{ f.titulo }}</h3>
-            <p class="mt-2 max-w-sm text-sm opacity-80">{{ f.desc }}</p>
+            <span class="eyebrow sem-linha mb-1">0{{ i + 1 }}</span>
+            <h3 class="display" [class]="i === 0 ? 'text-6xl md:text-8xl' : 'text-4xl md:text-5xl'">{{ f.titulo }}</h3>
+            <p class="mt-2 max-w-sm text-sm opacity-85">{{ f.desc }}</p>
           </figcaption>
         </figure>
       }
     </div>
 
-    <div class="mx-auto mt-16 grid max-w-6xl border-y border-ouro/25 sm:grid-cols-3 sm:divide-x sm:divide-ouro/25">
+    <div class="mx-auto mt-3 grid max-w-6xl gap-6 rounded-2xl bg-ouro p-8 sm:grid-cols-3">
       @for (n of numeros; track n.rotulo) {
-        <div class="flex items-center justify-center gap-5 px-6 py-10">
-          <span class="display text-7xl text-ouro" [appCounter]="n.valor" [sufixo]="n.sufixo">0</span>
-          <span class="max-w-32 text-xs font-semibold uppercase leading-snug tracking-[.16em] opacity-70">{{ n.rotulo }}</span>
+        <div class="flex items-center justify-center gap-4">
+          <span class="display text-7xl" [appCounter]="n.valor" [sufixo]="n.sufixo">0</span>
+          <span class="max-w-32 text-sm font-bold uppercase leading-tight tracking-wide">{{ n.rotulo }}</span>
         </div>
       }
     </div>
@@ -193,9 +198,9 @@
     <div class="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1fr_2fr]">
       <div class="self-center">
         <p class="eyebrow mb-6">Localização</p>
-        <h2 class="titulo display text-6xl">Onde estamos</h2>
-        <p class="mt-6 text-lg opacity-80">{{ endereco }}</p>
-        <p class="mt-4 text-sm font-semibold text-ouro">{{ horario }}</p>
+        <h2 class="titulo display text-7xl">Onde estamos</h2>
+        <p class="mt-6 text-lg opacity-85">{{ endereco }}</p>
+        <p class="mt-4 text-sm font-bold uppercase tracking-wide text-ouro">{{ horario }}</p>
         <a [href]="rota" target="_blank" rel="noopener" class="mag mt-10 inline-block rounded-full bg-verde px-9 py-4">Como chegar</a>
       </div>
       <div class="mapa-caixa relative h-[32rem] overflow-hidden rounded-2xl">
@@ -208,37 +213,36 @@
   </section>
 
   <!-- Chamada final -->
-  <section id="contato" class="px-5 py-36 text-center">
-    <p class="eyebrow mb-8 justify-center">Aula experimental</p>
-    <h2 class="display text-[clamp(3.5rem,10vw,9rem)]">
+  <section id="contato" class="bg-ouro px-5 pb-28 text-center">
+    <h2 class="relative display text-[clamp(4rem,13vw,12rem)]">
       <span class="titulo block">Só mais uma</span>
-      <span class="titulo block italic text-ouro">série?</span>
+      <span class="titulo contorno block">série?</span>
     </h2>
-    <p class="mx-auto mt-6 max-w-md text-lg opacity-75">Vem treinar com a gente.</p>
-    <a [href]="whatsapp" target="_blank" rel="noopener" class="mag mt-10 inline-block rounded-full bg-verde px-12 py-5">Chamar no WhatsApp</a>
+    <p class="relative mt-4 text-2xl font-bold">Vem treinar com a gente.</p>
+    <a [href]="whatsapp" target="_blank" rel="noopener" class="mag relative mt-10 inline-block rounded-full bg-papel px-12 py-5 text-tinta">Chamar no WhatsApp</a>
   </section>
 </main>
 
-<footer class="overflow-hidden px-5 pb-8 pt-20">
+<footer class="overflow-hidden px-5 pb-8 pt-16">
   <div class="mx-auto grid max-w-7xl gap-10 md:grid-cols-3">
     <div class="flex items-center gap-3">
       <img src="mascot.png" alt="" class="size-10 object-contain">
-      <span class="display text-3xl">Ritmo Brasil</span>
+      <span class="display text-4xl">Ritmo Brasil</span>
     </div>
     <div>
       <p class="eyebrow sem-linha">Endereço</p>
-      <p class="mt-4 text-sm opacity-75">{{ endereco }}</p>
+      <p class="mt-4 text-sm opacity-80">{{ endereco }}</p>
       <p class="mt-2 text-sm opacity-60">{{ horario }}</p>
     </div>
     <div>
       <p class="eyebrow sem-linha">Siga a gente</p>
-      <p class="mt-4 flex gap-6 text-sm font-semibold">
+      <p class="mt-4 flex gap-6 text-sm font-bold uppercase tracking-wide">
         <a [href]="instagram" target="_blank" rel="noopener" class="sub">Instagram</a>
         <a [href]="facebook" target="_blank" rel="noopener" class="sub">Facebook</a>
       </p>
     </div>
   </div>
 
-  <p class="palavrao display mt-16 select-none text-center text-[clamp(4rem,17vw,16rem)]" aria-hidden="true">Ritmo Brasil</p>
+  <p class="palavrao display mt-14 select-none text-center text-[clamp(4rem,17vw,16rem)]" aria-hidden="true">Ritmo Brasil</p>
   <p class="mx-auto mt-6 max-w-7xl text-xs opacity-50">© 2026 Ritmo Brasil</p>
 </footer>
