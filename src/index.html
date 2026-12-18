@@ -10,6 +10,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+  <script>
+    // Sempre começa no topo ao recarregar
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    // Remove #secao da URL (senão o navegador pula direto para ela)
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo(0, 0);
+  </script>
 </head>
 <body>
   <app-root></app-root>
