@@ -1,3 +1,13 @@
+<!-- Tela de entrada e barra de progresso -->
+<div class="loader fixed inset-0 z-[300] grid place-items-center" aria-hidden="true">
+  <div class="flex flex-col items-center gap-5">
+    <img src="mascot.png" alt="" class="loader-logo size-20 object-contain">
+    <p class="loader-nome display text-5xl">Ritmo <span class="text-ouro">Brasil</span></p>
+    <div class="loader-trilho"><span class="loader-barra"></span></div>
+  </div>
+</div>
+<div class="progresso" aria-hidden="true"></div>
+
 <!-- Menu do celular -->
 <nav id="menu" class="menu fixed inset-0 z-[90] flex flex-col justify-between bg-verde-escuro px-6 pb-10 pt-28" aria-label="Principal" [attr.inert]="menuAberto() ? null : ''">
   <ul class="menu-lista">
@@ -55,6 +65,17 @@
     }
   </section>
 
+  <!-- Faixa de modalidades (corre sozinha e acelera com o scroll) -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-faixa">
+      @for (r of [0, 1, 2, 3]; track r) {
+        @for (m of modalidades; track m.nome) {
+          <span>{{ m.nome }}</span><i>✦</i>
+        }
+      }
+    </div>
+  </div>
+
   <!-- Modalidades em mosaico -->
   <section id="modalidades" class="px-5 py-28">
     <div class="mx-auto max-w-7xl">
@@ -108,16 +129,17 @@
       <p class="max-w-sm text-lg opacity-70">Música boa, ambiente acolhedor e professores que acompanham a sua evolução.</p>
     </header>
 
-    <!-- Desktop: destaque à esquerda (2 linhas) + 2 fotos empilhadas à direita.
-         Celular: tudo em coluna, mesma altura de card. -->
     <div class="mx-auto grid max-w-6xl auto-rows-[17rem] gap-3 md:grid-cols-3 md:auto-rows-[15rem]">
       @for (f of fotos; track f.src; let i = $index) {
         <figure class="foto group relative isolate overflow-hidden rounded-2xl bg-tinta/10"
           [class]="i === 0 ? 'md:col-span-2 md:row-span-2 row-span-1 min-h-[22rem] md:min-h-0' : ''">
 
-          <img [src]="f.src" [alt]="f.alt" loading="lazy"
-            class="absolute inset-0 -z-10 h-full w-full object-cover saturate-[.92] contrast-105 transition duration-700 group-hover:scale-105"
-            [class]="f.pos">
+          <!-- O wrapper faz o parallax (GSAP); a foto só faz o zoom no hover (CSS) -->
+          <div class="foto-par absolute inset-0 -z-10">
+            <img [src]="f.src" [alt]="f.alt" loading="lazy"
+              class="h-full w-full object-cover saturate-[.92] contrast-105 transition-[scale] duration-700 group-hover:scale-105"
+              [class]="f.pos">
+          </div>
 
           <!-- Overlay igual em todas: unifica as cores diferentes das fotos -->
           <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>

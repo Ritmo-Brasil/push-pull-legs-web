@@ -5,6 +5,7 @@ import Lenis from 'lenis';
 import * as maplibregl from 'maplibre-gl';
 import { CounterDirective } from './counter.directive';
 import * as D from './data';
+import { iniciarEfeitos } from './efeitos';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -157,6 +158,7 @@ export class App implements AfterViewInit, OnDestroy {
   private eq: HTMLElement[] = [];
   private fase = [0, 0, 0, 0];
   private topoOculto = false;
+  private limparEfeitos?: () => void;
 
   // Um único relógio: scroll suave + equalizador do topo
   private tick = (t: number, dtMs: number) => {
@@ -327,6 +329,7 @@ export class App implements AfterViewInit, OnDestroy {
     this.relogio = setInterval(() => this.agora.set(new Date()), 30000);
 
     this.reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.limparEfeitos = iniciarEfeitos(this.reduzir);
     this.iniciarMapa(this.reduzir);
 
     // Letras do menu (o menu usa em qualquer caso)
@@ -373,7 +376,8 @@ export class App implements AfterViewInit, OnDestroy {
 
     gsap.set('.topo', { yPercent: -120 });
 
-    return gsap.timeline({ delay: 0.1 })
+    // delay de 1.7s: espera a tela de entrada (loader) abrir
+    return gsap.timeline({ delay: 1.7 })
       .from(letras, { yPercent: 115, duration: 1, ease: 'power4.out', stagger: 0.02 })
       .from('.hero-fade', { opacity: 0, y: 20, duration: 0.8, ease: 'power3.out', stagger: 0.12 }, '-=0.7')
       .from('.ficha-linha', { scaleX: 0, transformOrigin: 'left center', duration: 1, ease: 'power4.out' }, '-=0.9')
@@ -531,6 +535,7 @@ export class App implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    this.limparEfeitos?.();
     clearInterval(this.relogio);
     gsap.ticker.remove(this.tick);
     this.lenis?.destroy();
